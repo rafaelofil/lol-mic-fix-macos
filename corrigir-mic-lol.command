@@ -59,10 +59,15 @@ cat <<'EOF'
 
 Pronto. Agora no client:
 
-  1. Habilita a voz na tela inicial do LoL (igual da ultima vez)
+  1. Clica no ICONE DE MICROFONE (canto inferior da tela,
+     na area do grupo/voz)
   2. No popup do macOS "quer acessar o microfone" -> Permitir
-  3. Confirma: Ajustes > Som > Entrada -> o medidor deve
+  3. O mic entra MUTADO -> clica no icone de novo pra desmutar
+  4. Confirma: Ajustes > Som > Entrada -> o medidor deve
      mexer quando voce fala
+
+Recomendado: testa numa partida PERSONALIZADA antes de ir
+pra ranked -- segura o C, fala, e ve se o mic registra.
 
 Lembrete: Team Voice e push-to-talk na tecla C (segura pra falar).
 EOF

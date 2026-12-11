@@ -51,11 +51,19 @@ curl -L https://raw.githubusercontent.com/rafaelofil/lol-mic-fix-macos/main/corr
 corrigir-mic-lol
 ```
 
-Depois que o script reabrir o client:
+Depois que o script reabrir o client, **ainda não acabou** — a permissão
+precisa ser disparada manualmente:
 
-1. Habilite a voz na tela inicial do LoL
-2. No popup *"quer acessar o microfone"* → **Permitir**
-3. Confirme em *Ajustes → Som → Entrada*: o medidor deve mexer quando você fala
+1. No client, clique no **ícone de microfone** (canto inferior da tela,
+   na área do grupo/voz)
+2. O popup do macOS *"quer acessar o microfone"* aparece → **Permitir**
+3. O microfone entra **mutado** por padrão → clique no ícone de novo pra
+   **desmutar**
+4. Confirme em *Ajustes → Som → Entrada*: o medidor deve mexer quando você fala
+
+**Valide numa partida personalizada antes de ir pra ranked** — cria um
+custom game, segura o C e fala: se o ícone do mic acender/mostrar atividade,
+está funcionando.
 
 ## Lembretes sobre o Team Voice
 
