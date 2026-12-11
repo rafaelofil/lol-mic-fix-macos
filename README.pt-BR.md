@@ -65,7 +65,9 @@ O script em si não precisa de `sudo` — só a cópia opcional pro PATH.
 A permissão precisa ser disparada manualmente dentro do client:
 
 1. No client, clique no **ícone de microfone** — fica no **canto inferior
-   direito**, na barra de ícones ao lado da engrenagem de configurações
+   direito**, na barra de ícones ao lado da engrenagem de configurações:
+
+   ![Ícone de microfone na barra inferior do client do LoL](assets/mic-icon.png)
 2. O popup do macOS *"quer acessar o microfone"* aparece → **Permitir**
 3. O microfone entra **mutado** por padrão → clique no ícone de novo pra
    **desmutar**

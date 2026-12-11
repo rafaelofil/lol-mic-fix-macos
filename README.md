@@ -65,7 +65,9 @@ No `sudo` needed for the script itself — only for the optional PATH install.
 The permission must be triggered manually inside the client:
 
 1. In the LoL client, click the **microphone icon** — it's in the
-   **bottom-right corner**, on the icon bar next to the settings gear
+   **bottom-right corner**, on the icon bar next to the settings gear:
+
+   ![Microphone icon in the LoL client bottom bar](assets/mic-icon.png)
 2. The macOS prompt *"would like to access the microphone"* appears → **Allow**
 3. The mic joins **muted** by default → click the icon again to **unmute**
 4. Sanity check in *System Settings → Sound → Input*: the level meter
