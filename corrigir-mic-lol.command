@@ -1,11 +1,11 @@
 #!/bin/bash
 # corrigir-mic-lol.command
 #
-# Reseta as permissões de microfone do LoL/Riot e reabre o client
-# para conceder o acesso de novo. Também corrige o volume de entrada
-# do macOS se estiver zerado (bug que silencia o mic).
+# Resets the LoL/Riot microphone permissions and relaunches the client
+# so you can grant access again. Also restores the macOS input volume
+# if it got zeroed (the bug that silently kills the mic).
 #
-# Uso: duplo-clique no Finder, ou no terminal:
+# Usage: double-click in Finder, or from a terminal:
 #   ~/Desktop/corrigir-mic-lol.command
 
 set -u
@@ -17,57 +17,58 @@ BUNDLE_IDS=(
   com.riotgames.RiotGames.RiotClient
 )
 
-echo "==> 1/5 Verificando se tem partida em andamento..."
+echo "==> 1/5 Checking for a running match..."
 if pgrep -f 'MacOS/LeagueofLegends' >/dev/null 2>&1; then
-  echo "    ATENCAO: o jogo esta rodando. Fechar agora derruba a partida."
-  read -r -p "    Continuar mesmo assim? [s/N] " ans
+  echo "    WARNING: the game is running. Quitting now will kill the match."
+  read -r -p "    Continue anyway? [y/N] " ans
   case "$ans" in
-    s|S) ;;
-    *) echo "Abortado."; exit 1 ;;
+    y|Y) ;;
+    *) echo "Aborted."; exit 1 ;;
   esac
 fi
 
-echo "==> 2/5 Fechando Riot Client e League Client..."
+echo "==> 2/5 Quitting Riot Client and League Client..."
 pkill -f 'Riot Games/Riot Client.app' 2>/dev/null
 pkill -f 'League of Legends.app/Contents/LoL' 2>/dev/null
 sleep 2
-# o que sobrar, forca
+# force whatever is left
 pkill -9 -f 'Riot Games/Riot Client.app' 2>/dev/null
 pkill -9 -f 'League of Legends.app/Contents/LoL' 2>/dev/null
 sleep 1
 
-echo "==> 3/5 Resetando permissoes de microfone..."
+echo "==> 3/5 Resetting microphone permissions..."
 for id in "${BUNDLE_IDS[@]}"; do
   tccutil reset Microphone "$id" >/dev/null 2>&1 \
     && echo "    reset: $id" \
-    || echo "    falhou: $id"
+    || echo "    failed: $id"
 done
 
-echo "==> 4/5 Conferindo volume de entrada do macOS..."
+echo "==> 4/5 Checking macOS input volume..."
 vol=$(osascript -e 'input volume of (get volume settings)' 2>/dev/null || echo 0)
 if [ "$vol" -lt 50 ]; then
   osascript -e 'set volume input volume 100'
-  echo "    estava em $vol -> ajustado para 100"
+  echo "    was $vol -> set to 100"
 else
   echo "    ok ($vol)"
 fi
 
-echo "==> 5/5 Reabrindo Riot Client..."
+echo "==> 5/5 Relaunching Riot Client..."
 open "/Users/Shared/Riot Games/Riot Client.app"
 
 cat <<'EOF'
 
-Pronto. Agora no client:
+Done. Now, inside the client:
 
-  1. Clica no ICONE DE MICROFONE no canto inferior direito
-     do client (barra ao lado da engrenagem)
-  2. No popup do macOS "quer acessar o microfone" -> Permitir
-  3. O mic entra MUTADO -> clica no icone de novo pra desmutar
-  4. Confirma: Ajustes > Som > Entrada -> o medidor deve
-     mexer quando voce fala
+  1. Click the MICROPHONE ICON on the bottom-right corner
+     of the client (icon bar next to the settings gear)
+  2. On the macOS "would like to access the microphone"
+     prompt -> Allow
+  3. The mic joins MUTED -> click the icon again to unmute
+  4. Verify: System Settings > Sound > Input -> the level
+     meter should move when you speak
 
-Recomendado: testa numa partida PERSONALIZADA antes de ir
-pra ranked -- segura o C, fala, e ve se o mic registra.
+Recommended: test in a CUSTOM game before queueing --
+hold C, talk, and check the mic registers.
 
-Lembrete: Team Voice e push-to-talk na tecla C (segura pra falar).
+Reminder: Team Voice is push-to-talk on the C key (hold to talk).
 EOF
