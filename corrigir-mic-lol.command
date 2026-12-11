@@ -59,8 +59,8 @@ cat <<'EOF'
 
 Pronto. Agora no client:
 
-  1. Clica no ICONE DE MICROFONE (canto inferior da tela,
-     na area do grupo/voz)
+  1. Clica no ICONE DE MICROFONE no canto inferior direito
+     do client (barra ao lado da engrenagem)
   2. No popup do macOS "quer acessar o microfone" -> Permitir
   3. O mic entra MUTADO -> clica no icone de novo pra desmutar
   4. Confirma: Ajustes > Som > Entrada -> o medidor deve

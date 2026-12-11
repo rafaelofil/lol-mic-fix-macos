@@ -54,8 +54,8 @@ corrigir-mic-lol
 Depois que o script reabrir o client, **ainda não acabou** — a permissão
 precisa ser disparada manualmente:
 
-1. No client, clique no **ícone de microfone** (canto inferior da tela,
-   na área do grupo/voz)
+1. No client, clique no **ícone de microfone** — fica no **canto inferior
+   direito**, na barra de ícones ao lado da engrenagem de configurações
 2. O popup do macOS *"quer acessar o microfone"* aparece → **Permitir**
 3. O microfone entra **mutado** por padrão → clique no ícone de novo pra
    **desmutar**
