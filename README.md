@@ -1,118 +1,113 @@
-# corrigir-mic-lol
+# LoL Mic Fix for macOS
 
-Script para macOS que corrige o microfone do **League of Legends** (Team Voice / chat de voz) quando o jogo não aparece nos Ajustes de permissão — ou aparece, mas ninguém te escuta.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-macOS-blue.svg)](https://www.apple.com/macos/)
 
-Feito para quem joga LoL no Mac. Um duplo-clique resolve.
+**[Versão em Português](README.pt-BR.md)**
 
-## O bug
+One command (or double-click) that fixes League of Legends **Team Voice**
+microphone on macOS — for when the game never shows up in your Microphone
+settings, or shows up but nobody can hear you.
 
-O **Team Voice** (chat de voz com o time, incluindo soloQ) chegou ao BR no patch 26.24. No macOS ele tem dois problemas recorrentes:
+## The problem
 
-1. **A permissão de microfone some/quebra.** O macOS só mostra um app em
-   *Ajustes → Privacidade e Segurança → Microfone* **depois** que ele pede
-   acesso. O fluxo do Riot Client falha em disparar o popup, e o LoL exibe
-   o aviso *"PERMISSÕES ADICIONAIS NECESSÁRIAS"* mandando você marcar uma
-   caixa para o `RiotClient.app` — que **não existe na lista**. Beco sem saída.
+Team Voice (voice chat with random teammates, including solo queue) shipped
+on patch 26.24. On macOS it hits two recurring bugs:
 
-2. **Mesmo com permissão, zero áudio é transmitido.** Diagnóstico real dos
-   logs do Riot Client: as sessões Vivox conectam com sucesso mas registram
-   `speakingDurationMs: 0`. A causa encontrada foi o **volume de entrada do
-   macOS zerado** (pode resetar ao reiniciar, especialmente com dispositivos
-   Bluetooth como AirPods). O sistema captura silêncio e nenhum app percebe.
+1. **The mic permission breaks or never registers.** macOS only lists an app
+   in *System Settings → Privacy & Security → Microphone* **after** it
+   requests access. The Riot Client's flow fails to trigger the prompt, and
+   the LoL client shows a *"Additional permissions required"* dialog telling
+   you to check a box for `RiotClient.app` — which **doesn't exist in the
+   list**. Dead end.
 
-## O que o script faz
+2. **Permission granted, but zero audio goes out.** Real diagnostics from the
+   Riot Client logs: Vivox voice sessions connect successfully yet report
+   `speakingDurationMs: 0`. The root cause found: the **macOS input volume
+   stuck at 0** (it can reset on reboot, especially with Bluetooth devices
+   like AirPods). The system captures silence and no app notices.
 
-1. Verifica se tem partida em andamento (pede confirmação antes de derrubar o jogo)
-2. Fecha todos os processos do Riot Client / League Client
-3. Reseta a permissão de microfone dos 4 bundle IDs da Riot via `tccutil` —
-   o estado volta a "não determinado", então o macOS mostra o popup de novo
-4. Confere o **volume de entrada** do macOS e sobe pra 100 se estiver abaixo de 50
-5. Reabre o Riot Client e mostra o passo a passo pra conceder a permissão
+## Quick start
 
-Não precisa de `sudo` nem de senha.
+**Double-click:** download
+[`corrigir-mic-lol.command`](corrigir-mic-lol.command) and double-click it
+in Finder.
 
-## Como usar
-
-**Opção A — duplo-clique:** baixe o `corrigir-mic-lol.command`, dê duplo-clique
-no Finder.
-
-**Opção B — terminal:**
+**Terminal:**
 
 ```bash
 chmod +x corrigir-mic-lol.command
 ./corrigir-mic-lol.command
 ```
 
-**Opção C — instalar no PATH:**
+**Install to PATH:**
 
 ```bash
-curl -L https://raw.githubusercontent.com/rafaelofil/lol-mic-fix-macos/main/corrigir-mic-lol.command \
-  -o /usr/local/bin/corrigir-mic-lol && chmod +x /usr/local/bin/corrigir-mic-lol
-corrigir-mic-lol
+git clone https://github.com/rafaelofil/lol-mic-fix-macos.git
+sudo cp lol-mic-fix-macos/corrigir-mic-lol.command /usr/local/bin/corrigir-mic-lol
+corrigir-mic-lol   # run anytime
 ```
 
-Depois que o script reabrir o client, **ainda não acabou** — a permissão
-precisa ser disparada manualmente:
+No `sudo` needed for the script itself — only for the optional PATH install.
 
-1. No client, clique no **ícone de microfone** — fica no **canto inferior
-   direito**, na barra de ícones ao lado da engrenagem de configurações
-2. O popup do macOS *"quer acessar o microfone"* aparece → **Permitir**
-3. O microfone entra **mutado** por padrão → clique no ícone de novo pra
-   **desmutar**
-4. Confirme em *Ajustes → Som → Entrada*: o medidor deve mexer quando você fala
+## What the script does
 
-**Valide numa partida personalizada antes de ir pra ranked** — cria um
-custom game, segura o C e fala: se o ícone do mic acender/mostrar atividade,
-está funcionando.
+| Step | Action |
+|------|--------|
+| 1 | Checks whether a match is running (asks before killing the game) |
+| 2 | Quits all Riot Client / League Client processes |
+| 3 | Resets the mic permission for all 4 Riot bundle IDs via `tccutil` — state goes back to "not determined" so macOS will prompt again |
+| 4 | Checks the **macOS input volume** and restores it to 100 if below 50 |
+| 5 | Relaunches the Riot Client and prints the remaining steps |
 
-## Lembretes sobre o Team Voice
+## After the script runs — you're not done yet
 
-- **Push-to-talk na tecla C** — só transmite segurando a tecla
-  (o antigo "info de campeão" migrou pra Z)
-- **Honra 3+** pra falar; abaixo disso você entra no canal mas só escuta
-- O canal abre na champion select, em todas as filas exceto Classic
+The permission must be triggered manually inside the client:
 
-## Bug relacionado (dica)
+1. In the LoL client, click the **microphone icon** — it's in the
+   **bottom-right corner**, on the icon bar next to the settings gear
+2. The macOS prompt *"would like to access the microphone"* appears → **Allow**
+3. The mic joins **muted** by default → click the icon again to **unmute**
+4. Sanity check in *System Settings → Sound → Input*: the level meter
+   should move when you speak
 
-Com AirPods, a voz do LoL segura o mic e mantém o fone no modo "chamada"
-(HFP, ~24 kHz) — o áudio fica abafado a partida inteira e a troca de perfil
-no loading pode travar o som de outros apps (bug antigo do port do LoL pra
-macOS). Paliativos:
+**Validate in a custom game before ranked** — create a custom lobby, hold
+`C`, and talk: if the mic icon lights up / shows activity, you're good.
 
-- Use o **"Microfone (MacBook Pro)"** como entrada em vez do AirPods
-  (Ajustes → Som → Entrada) — os AirPods ficam em modo música (A2DP)
-- Se o áudio travar: `sudo killall coreaudiod` resolve sem pausar a música
+## Team Voice reminders
 
-## Contribuindo
+- **Push-to-talk on `C`** — audio only transmits while the key is held
+  (the old "character info" bind moved to `Z`)
+- **Honor level 3+** required to speak; below that you can join and listen only
+- The channel opens in champion select, in every queue except Classic
 
-Bug conhecido e recorrente — até a Riot corrigir de vez, contribuições
-são bem-vindas:
+## Related bug: Bluetooth/AirPods audio
 
-- **Issues**: descreva seu macOS, versão do LoL e o que aconteceu
-- **PRs**: melhorias no script, novos workarounds, tradução do README
-- Achou outra causa pro mic mudo? Documenta numa issue que a gente
-  incorpora no script
+While voice is active, the mic keeps AirPods stuck in headset-call mode
+(HFP, ~24 kHz) — audio sounds muffled for the entire match, and the profile
+switch during the loading screen can glitch audio from other apps
+(a long-standing bug in the LoL macOS port). Mitigations:
 
-## Requisitos
+- Use **"Microphone (MacBook Pro)"** as input instead of the AirPods
+  (System Settings → Sound → Input) — AirPods stay in music mode (A2DP)
+- If audio glitches: `sudo killall coreaudiod` fixes it without pausing music
 
-- macOS (testado no macOS 26)
-- League of Legends + Riot Client instalados nos caminhos padrão
-  (`/Applications/League of Legends.app` e `/Users/Shared/Riot Games/`)
+## Requirements
 
-## Licença
+- macOS (tested on macOS 26)
+- League of Legends + Riot Client installed in the default paths
+  (`/Applications/League of Legends.app` and `/Users/Shared/Riot Games/`)
+
+## Contributing
+
+Known, recurring bug — until Riot fixes it properly, contributions are
+welcome:
+
+- **Issues**: describe your macOS version, LoL version, and what happened
+- **PRs**: script improvements, new workarounds, README translations
+- Found another root cause for a muted mic? Document it in an issue and
+  we'll fold it into the script
+
+## License
 
 [MIT](LICENSE)
-
----
-
-## English summary
-
-LoL's Team Voice on macOS has two recurring bugs: the mic permission prompt
-never fires (so `RiotClient.app` never shows up in Privacy → Microphone), and
-even when granted, the OS input volume can be stuck at 0 so Vivox sessions
-transmit silence (`speakingDurationMs: 0`). This `.command` script kills the
-Riot/LoL processes, resets the TCC microphone permission for all Riot bundle
-IDs, restores input volume to 100, and relaunches the client so you can grant
-the permission again. Double-click in Finder or run it from a terminal —
-no sudo needed. Remember Team Voice is push-to-talk on `C` and requires
-Honor level 3+ to speak.
