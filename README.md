@@ -83,6 +83,16 @@ macOS). Paliativos:
   (Ajustes → Som → Entrada) — os AirPods ficam em modo música (A2DP)
 - Se o áudio travar: `sudo killall coreaudiod` resolve sem pausar a música
 
+## Contribuindo
+
+Bug conhecido e recorrente — até a Riot corrigir de vez, contribuições
+são bem-vindas:
+
+- **Issues**: descreva seu macOS, versão do LoL e o que aconteceu
+- **PRs**: melhorias no script, novos workarounds, tradução do README
+- Achou outra causa pro mic mudo? Documenta numa issue que a gente
+  incorpora no script
+
 ## Requisitos
 
 - macOS (testado no macOS 26)
